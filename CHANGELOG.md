@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- Use Harness engineering expert as the compact author expertise label (localized in French on Cowork).
+
+- Recompose the homepage hero: separate guide metrics, use a full-width topic navigation row and a compact horizontal author/Ambassador footer. Remove the volunteer-role caption.
+
+- Redesign the author profile with a small Ambassador card, a prominent official title and 10 years in technical leadership.
+
 - Align the homepage hero with the Claude Code guide: content and actions on the left, guide highlights and a localized author profile with the official Ambassador mention on the right. Keep the GitHub stars loader emitted in the page so the relocated counter updates in the browser.
 
 ### Added
