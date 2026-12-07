@@ -4,6 +4,8 @@ const GUIDE_BASE = 'https://github.com/FlorianBruniaux/claude-cowork-guide/blob/
 
 export const UI_STRINGS = {
   en: {
+    emailInvalid: 'Enter a valid email address.',
+    emailDisposable: 'Use a long-term email address. Privacy aliases are welcome.',
     // Meta
     siteTitle: 'Claude Cowork Guide: 29 workflows & 70 Prompts - Free',
     siteDescription: 'Master Claude Cowork with 29 workflows and 70 ready-to-use prompts. Free community guide for secure, surface-aware workflows.',
@@ -346,6 +348,8 @@ Create an Excel file at ~/Cowork-Workspace/output/expenses.xlsx with:
   },
 
   fr: {
+    emailInvalid: 'Saisissez une adresse email valide.',
+    emailDisposable: 'Utilisez une adresse email durable. Les alias de confidentialité sont acceptés.',
     // Meta
     siteTitle: 'Guide Claude Cowork : 29 workflows & 70 Prompts - Gratuit',
     siteDescription: 'Maîtrisez Claude Cowork avec 29 workflows et 70 prompts prêts à l\'emploi. Guide communautaire gratuit, sécurisé et vérifié.',
