@@ -16,6 +16,32 @@ export interface BreakingChange {
 
 export const releases: Release[] = [
   {
+    version: 'v1.16.0',
+    date: 'Dec 10, 2026',
+    highlights: [
+      '⭐ <strong>Install as app</strong> (bêta, tous plans, macOS et Windows) : un artifact devient une app de bureau avec icône, fenêtre, notifications et accès aux connecteurs',
+      '⭐ <strong>Claude Sheets</strong> et <strong>Claude Whiteboards</strong> en bêta, <strong>Claude Dashboards</strong> devient <strong>Claude Data</strong> en disponibilité générale',
+      '⭐ <strong>Une seule page Plugins</strong> pour skills, connecteurs et plugins, sur tous les plans',
+      '⭐ <strong>Computer use</strong> en bêta sur Team et Enterprise, nouveaux <strong>projets à fils parallèles</strong> et <strong>Explore</strong> (bêta)',
+      '⭐ <strong>Intuit QuickBooks</strong> (États-Unis), pièces jointes <strong>Gmail</strong>, <strong>Claude Meetings</strong> sur Google Meet (bêta), <strong>Claude for Outlook</strong> en disponibilité générale',
+      'Desktop : canal de mises à jour <strong>Latest</strong>, statut d\'exécution des tâches planifiées locales, Claude Science intégré à Claude',
+      'Enterprise : <strong>Security Center</strong> et gestion centralisée en disponibilité générale, blocage par étiquette Purview, Unified Claude compatible CMEK',
+      'Connecteurs : compte <strong>Microsoft personnel</strong> (Outlook.com, Hotmail) sur Free à Ultra, connexion automatique des plugins sur Team et Enterprise, formulaires et tâches de fond MCP',
+      'Rattrapage : <strong>Claude in Chrome</strong> en disponibilité générale, HIPAA pour Cowork local, Cowork en bêta dans Claude for Government, deux failles Desktop et Cowork corrigées',
+    ],
+    breaking: [
+      'Claude Design intégré à Claude : le site <code>claude.ai/design</code> ferme le 14 décembre 2026',
+      'Sonnet 4.6 quitte le sélecteur de modèles le 8 décembre 2026 : les conversations basculent vers Sonnet 5.5',
+      'Microsoft 365 : outils d\'écriture activés par défaut en « Always ask » à partir du 9 décembre 2026',
+      'Team : Unified Claude activé par défaut le 1er décembre 2026, l\'option « Keep disabled » s\'arrête le 1er février 2027',
+      'Espace Cowork : Ghostscript retiré, liens physiques refusés, <code>git push</code> et <code>npm publish</code> refusés en réseau restreint',
+    ],
+    latest: true,
+    initiallyVisible: true,
+    featured: true,
+    featuredLabel: '⭐ Install as app + Sheets + page Plugins',
+  },
+  {
     version: 'v1.15.0',
     date: 'Nov 11, 2026',
     highlights: [
@@ -31,7 +57,6 @@ export const releases: Release[] = [
       'Unified Claude par défaut le 10 novembre 2026 pour les déploiements administrés : <code>desktopHome</code> non renseigné vaut <code>standard</code>, tâches Cowork supprimées selon <code>coworkSessionRetentionDays</code>',
       'Reset App Data efface aussi les tâches Cowork sur les serveurs d\'Anthropic',
     ],
-    latest: true,
     initiallyVisible: true,
     featured: true,
     featuredLabel: '⭐ Fable 5.2 + sécurité Enterprise + Ultra',

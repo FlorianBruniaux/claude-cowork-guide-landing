@@ -110,9 +110,9 @@ export const UI_STRINGS = {
     heroCtaPdf: 'Download PDF',
 
     // What's New
-    whatsNewBadge: 'Nov 2026',
-    whatsNewTitle: 'Guide v1.15.0: Fable 5.2, Enterprise security, Ultra plan',
-    whatsNewText: 'Updated Nov 11, 2026 with Claude Fable 5.2 and Mythos 5.2, new Enterprise security controls (security center, inference hooks, EDR in the Cowork VM), the Max 20x plan renamed Ultra, unified Claude turned on by default for managed deployments on Nov 10, and new desktop Storage settings. The guide also covers a bilingual workflow library, a verified product FAQ, security guidance, prompt templates, and reference material for each supported surface.',
+    whatsNewBadge: 'Dec 2026',
+    whatsNewTitle: 'Guide v1.16.0: Install as app, Sheets, one Plugins page',
+    whatsNewText: 'Updated Dec 10, 2026 with Install as app (artifacts as Mac and Windows apps, beta), Claude Sheets and Whiteboards in beta, Claude Data, one Plugins page for skills, connectors and plugins, computer use in beta on Team and Enterprise, and the QuickBooks, Gmail and Outlook updates. It also flags what changes: claude.ai/design closes on Dec 14 and Sonnet 4.6 has left the model selector. The guide also covers a bilingual workflow library, a verified product FAQ, security guidance, prompt templates, and reference material for each supported surface.',
     whatsNewWarning: 'Product capabilities vary by plan and surface. Check the linked Anthropic documentation before relying on a feature for critical work.',
     whatsNewCta: 'View Capabilities →',
     whatsNewUrl: GUIDE_BASE + 'guide/02-capabilities.md#one-claude-cloud-execution-and-approvals',
@@ -454,9 +454,9 @@ Create an Excel file at ~/Cowork-Workspace/output/expenses.xlsx with:
     heroCtaPdf: 'Télécharger le PDF (en anglais)',
 
     // What's New
-    whatsNewBadge: 'Nov 2026',
-    whatsNewTitle: 'Guide v1.15.0 : Fable 5.2, sécurité Enterprise, plan Ultra',
-    whatsNewText: 'Mis à jour le 11 novembre 2026 avec Claude Fable 5.2 et Mythos 5.2, les nouveaux contrôles de sécurité Enterprise (security center, inference hooks, EDR dans la VM Cowork), le plan Max 20x renommé Ultra, Claude unifié activé par défaut le 10 novembre pour les déploiements administrés et le nouveau réglage Storage du desktop. Le guide propose aussi une bibliothèque bilingue de workflows, une FAQ produit vérifiée, des pratiques de sécurité, des modèles de prompts et des références par surface.',
+    whatsNewBadge: 'Dec 2026',
+    whatsNewTitle: 'Guide v1.16.0 : Install as app, Sheets, page Plugins unique',
+    whatsNewText: 'Mis à jour le 10 décembre 2026 avec Install as app (un artifact devient une app Mac ou Windows, en bêta), Claude Sheets et Whiteboards en bêta, Claude Data, une seule page Plugins pour skills, connecteurs et plugins, computer use en bêta sur Team et Enterprise, et les nouveautés QuickBooks, Gmail et Outlook. Il signale aussi ce qui change : claude.ai/design ferme le 14 décembre et Sonnet 4.6 a quitté le sélecteur de modèles. Le guide propose aussi une bibliothèque bilingue de workflows, une FAQ produit vérifiée, des pratiques de sécurité, des modèles de prompts et des références par surface.',
     whatsNewWarning: 'Les capacités produit varient selon le plan et la surface. Vérifiez la documentation Anthropic liée avant de dépendre d’une fonction pour une tâche critique.',
     whatsNewCta: 'Voir les fonctionnalités →',
     whatsNewUrl: GUIDE_BASE + 'guide/02-capabilities.fr.md#un-seul-claude-exécution-cloud-et-approbations',

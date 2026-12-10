@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 env:
-  GUIDE_COMMIT: ac60c067f8fd5ff0d8c46ecdf09d8e06516727cb
+  GUIDE_COMMIT: b1b19d0765858efbb0db159147e30c595ea3f54e
 
 concurrency:
   group: "pages"
