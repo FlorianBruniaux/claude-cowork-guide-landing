@@ -206,6 +206,7 @@ const profiles = [
                         <span class="submit-text">Envoyer dans ma boite mail</span>
                         <span class="submit-spinner hidden" aria-hidden="true">···</span>
                       </button>
+                      <p class="retry-status" role="status" aria-atomic="true"></p>
                       <p class="form-note">Un seul email avec le lien de téléchargement. Pas de newsletter.</p>
                     </form>
                     <div class="form-success hidden" role="alert">
@@ -502,6 +503,8 @@ const profiles = [
     background: var(--action-hover);
   }
   .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .retry-status { margin: 0; font-size: 0.9rem; }
+  .retry-status:not(:empty) { margin-bottom: 0.75rem; }
   .hidden { display: none !important; }
   .form-note { font-size: 0.72rem; color: var(--text-muted); margin: 0; text-align: center; }
   .form-success {
@@ -599,6 +602,7 @@ const profiles = [
 
 <script>
   import { reportEmailError } from '../../../scripts/email-validation.mjs'
+  import { beginRetryWait } from '../../../scripts/retry-after.mjs'
   import { t } from '../../../data/i18n'
   const emailMessages = t('fr')
   const apiUrl = (document.getElementById('page-config') as HTMLElement | null)?.dataset.apiUrl ?? 'https://www.florian.bruniaux.com/api/subscribe/'
@@ -638,7 +642,10 @@ const profiles = [
   document.querySelectorAll<HTMLFormElement>('.subscribe-form').forEach(form => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
-      const wpNum = form.dataset.wp
+      const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')
+      if (!submitBtn || submitBtn.disabled) return
+      const status = form.querySelector<HTMLElement>('.retry-status')!
+      status.textContent = ''
       const slug = form.dataset.slug
 
       const honeypot = form.querySelector<HTMLInputElement>('[name="website"]')?.value
@@ -652,12 +659,11 @@ const profiles = [
         if (email) localStorage.setItem('cowork-contact-email', email)
       } catch {}
 
-      const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn')
       const submitText = form.querySelector('.submit-text')
       const submitSpinner = form.querySelector('.submit-spinner')
       const successMsg = form.parentElement?.querySelector('.form-success')
 
-      if (submitBtn) submitBtn.disabled = true
+      submitBtn.disabled = true
       submitText?.classList.add('hidden')
       submitSpinner?.classList.remove('hidden')
 
@@ -675,6 +681,10 @@ const profiles = [
           }),
         })
 
+        if (res.status === 429) {
+          beginRetryWait(res, submitBtn, status, true)
+          return
+        }
         if (!res.ok) {
           const data: unknown = await res.json()
           if (reportEmailError(form, res.status, data, {
@@ -701,7 +711,7 @@ const profiles = [
         errorMsg?.classList.remove('hidden')
         console.warn('Subscribe API error:', err)
       } finally {
-        if (submitBtn) submitBtn.disabled = false
+        if (!submitBtn.dataset.retryWait) submitBtn.disabled = false
         submitText?.classList.remove('hidden')
         submitSpinner?.classList.add('hidden')
       }
