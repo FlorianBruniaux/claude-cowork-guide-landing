@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import ArrivalTracking from '../components/global/ArrivalTracking.astro'
 import '../styles/components.css'
 import '../styles/portfolio-system.css'
 import Header from '../components/global/Header.astro'
@@ -79,6 +80,7 @@ const speakableSelectors = [
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <ArrivalTracking />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {!noIndex && <link rel="canonical" href={canonicalURL} />}
 

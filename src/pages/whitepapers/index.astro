@@ -633,10 +633,7 @@ const profiles = [
     })
   })
 
-  // Capture UTM params
-  const urlParams = new URLSearchParams(window.location.search)
-  const utmSource = urlParams.get('utm_source') || document.referrer || 'direct'
-  const utmCampaign = urlParams.get('utm_campaign') || null
+  const utmCampaign = new URLSearchParams(window.location.search).get('utm_campaign') || null
 
   // Handle form submission
   document.querySelectorAll<HTMLFormElement>('.subscribe-form').forEach(form => {
@@ -669,6 +666,7 @@ const profiles = [
       submitSpinner?.classList.remove('hidden')
 
       try {
+        const attribution = window.guideAttribution?.('direct') ?? { source: 'direct' }
         const res = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -677,7 +675,7 @@ const profiles = [
             firstName,
             filename: slug,
             website: '',
-            source: utmSource,
+            ...attribution,
             ...(utmCampaign && { utmCampaign }),
           }),
         })
@@ -702,7 +700,7 @@ const profiles = [
           (window as any).gtag('event', 'ebook_subscribe', {
             guide: slug,
             format: 'pdf',
-            source: utmSource,
+            source: attribution.source,
             ...(utmCampaign && { campaign: utmCampaign }),
           })
         }
