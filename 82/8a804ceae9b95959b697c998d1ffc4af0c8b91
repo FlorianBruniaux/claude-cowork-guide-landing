@@ -1,0 +1,40 @@
+src/components/global/ArrivalTracking.astro
+  s_d58e438f223e0b::t_4cb63a557d930b 1-15
+src/scripts/guide-attribution.ts
+  s_d58e438f223e0b::t_5acf478e107e9a 1-18,21-48,50-81
+  s_d58e438f223e0b::t_bf243a4c50b3f1 19-20,49
+src/scripts/first-touch.mjs
+  s_d58e438f223e0b::t_8717c7e43cd2ad 1-66
+src/components/starlight/Head.astro
+  s_d58e438f223e0b::t_7e62bbb306fbe4 10,39
+src/layouts/Layout.astro
+  s_d58e438f223e0b::t_65dc099d70739f 3,83
+tests/arrival-transfer.test.mjs
+  s_d58e438f223e0b::t_e67196ba28a808 1-57
+src/pages/fr/whitepapers/index.astro
+  s_d58e438f223e0b::t_63acc53a31ba4d 636,668,677,702
+tests/first-touch.test.mjs
+  s_d58e438f223e0b::t_4664f6dd4bca11 1-58
+src/scripts/restore-anchor.js
+  s_d58e438f223e0b::t_40fa18f4c93f97 1-13
+src/pages/whitepapers/index.astro
+  s_d58e438f223e0b::t_fdc8b255259dc2 636,669,678,703
+src/scripts/arrival-transfer.mjs
+  s_d58e438f223e0b::t_8fd953fdedff74 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "828a804ceae9b95959b697c998d1ffc4af0c8b91",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
