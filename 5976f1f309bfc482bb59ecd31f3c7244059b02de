@@ -1,0 +1,25 @@
+src/pages/fr/whitepapers/index.astro
+  s_d58e438f223e0b::t_e3817b1cc4bca1 209,506-507,605,645-648,666,684-687,714
+tests/retry-after.test.mjs
+  s_d58e438f223e0b::t_162a82fc588b49 1-35
+src/pages/whitepapers/index.astro
+  s_d58e438f223e0b::t_0bcc080e54cd03 209,512-513,605,645-648,667,685-688,715
+src/scripts/retry-after.mjs
+  s_d58e438f223e0b::t_be695525f35857 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5976f1f309bfc482bb59ecd31f3c7244059b02de",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
