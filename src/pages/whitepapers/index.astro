@@ -602,6 +602,7 @@ const profiles = [
 </style>
 
 <script>
+  import { trackAcceptedWhitepaper } from '../../scripts/audience-measurement.mjs'
   import { reportEmailError } from '../../scripts/email-validation.mjs'
   import { beginRetryWait } from '../../scripts/retry-after.mjs'
   import { t } from '../../data/i18n'
@@ -697,14 +698,7 @@ const profiles = [
         form.classList.add('hidden')
         successMsg?.classList.remove('hidden')
         try { localStorage.setItem('cowork-subscriber', '1') } catch {}
-        if (typeof (window as any).gtag === 'function') {
-          (window as any).gtag('event', 'ebook_subscribe', {
-            guide: slug,
-            format: 'pdf',
-            source: attribution.source,
-            ...(utmCampaign && { campaign: utmCampaign }),
-          })
-        }
+        trackAcceptedWhitepaper(slug)
       } catch (err) {
         form.classList.add('hidden')
         const errorMsg = form.parentElement?.querySelector('.form-error')

@@ -1,0 +1,67 @@
+---
+import { t, type Lang } from '../../data/i18n'
+import { WHITEPAPERS } from '../../data/whitepapers-data'
+
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const s = t(lang)
+const guides = Astro.url.pathname === s.navWhitepapersUrl
+  ? WHITEPAPERS.filter(wp => wp.gated).map(wp => lang === 'fr' ? `cw-${wp.slugFr}.fr` : `cw-${wp.slugEn}.en`).join(' ')
+  : undefined
+---
+
+<div data-cowork-audience data-guides={guides} hidden>
+  <button type="button" data-audience-settings aria-controls="cw-audience-panel" aria-expanded="false">{s.audienceSettings}</button>
+  <aside id="cw-audience-panel" data-audience-options aria-label={s.audienceSettings} hidden>
+    <p>{s.audienceDescription}</p>
+    <button type="button" data-audience-choice="declined">{s.audienceDecline}</button>
+    <button type="button" data-audience-choice="accepted">{s.audienceAccept}</button>
+  </aside>
+</div>
+
+<script>
+  import { initAudienceMeasurement } from '../../scripts/audience-measurement.mjs'
+  initAudienceMeasurement()
+</script>
+
+<style>
+  [hidden] { display: none; }
+  [data-audience-options] {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    margin-inline: auto;
+    max-width: 32rem;
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    z-index: 45;
+    padding: 1rem;
+    font: 0.875rem/1.45 var(--font-body, system-ui);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+  }
+  /* Let the independent, time-limited arrival prompt finish first. */
+  :global(body:has(.arrival-choice.arrival-prompt)) [data-audience-options] { position: static; }
+  p { margin: 0 0 .75rem; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    min-height: 44px;
+    color: inherit;
+    background: transparent;
+  }
+  [data-audience-settings] {
+    padding: 0;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    font-size: .875rem;
+  }
+  [data-audience-choice] {
+    padding: .4rem .8rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control);
+  }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

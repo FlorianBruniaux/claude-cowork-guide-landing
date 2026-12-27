@@ -1,4 +1,5 @@
 ---
+import AudienceChoice from './AudienceChoice.astro'
 import type { Lang } from '../../data/i18n'
 import { t } from '../../data/i18n'
 import { releases } from '../../data/releases'
@@ -129,6 +130,7 @@ const ecosystemSection = s.footerSections.find(isEcosystem)
       </div>
     </div>
 
+    <AudienceChoice lang={lang} />
     <p class="footer-legal">
       {s.footerVersionLabel} {latest.version} · <time datetime={new Date(`${latest.date} 12:00 UTC`).toISOString().slice(0, 10)}>{releaseDate}</time>
     </p>
