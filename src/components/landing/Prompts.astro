@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../../data/i18n'
 import { t } from '../../data/i18n'
+import WhitepaperLink from '../global/WhitepaperLink.astro'
 import ChapterLabel from '../global/ChapterLabel.astro'
 
 interface Props { lang: Lang }
@@ -35,16 +36,13 @@ const s = t(lang)
       <pre id="prompt-code"><code>{s.promptExampleCode}</code></pre>
     </div>
     <p class="prompt-reading">
-      <a href={lang === 'fr' ? '/fr/whitepapers/#wp-01' : '/whitepapers/#wp-01'}>
-        {s.promptWhitepaper}
-      </a>
+      <WhitepaperLink lang={lang} topic="prompts" />
     </p>
   </div>
 </section>
 
 <style>
   .prompt-reading { margin-top: var(--space-md); }
-  .prompt-reading a { text-decoration: underline; text-underline-offset: 0.2em; }
 
   .prompt-categories {
     display: grid;

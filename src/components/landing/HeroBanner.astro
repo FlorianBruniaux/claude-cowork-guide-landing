@@ -1,4 +1,5 @@
 ---
+import { WHITEPAPERS } from '../../data/whitepapers-data'
 import AuthorProfile from './AuthorProfile.astro'
 import type { Lang } from '../../data/i18n'
 import { t } from '../../data/i18n'
@@ -41,6 +42,7 @@ const isEn = lang === 'en'
         <nav class="hero-beyond hero-quick-nav" aria-label={s.heroQuickNavigation}>
           <p class="hero-beyond-label quick-nav-label">{s.heroQuickLabel}</p>
           <ul>
+            <li><a href={s.navWhitepapersUrl}>{WHITEPAPERS.length} {s.navWhitepapers}</a></li>
             <li><a href={isEn ? '/workflows/' : '/fr/workflows/'}>29 Workflows</a></li>
             <li><a href={isEn ? '/prompts/' : '/fr/prompts/'}>70 Prompts</a></li>
             <li><a href={isEn ? '/glossary/' : '/fr/glossary/'}>{s.heroGlossary}</a></li>

@@ -206,6 +206,7 @@ export const UI_STRINGS = {
     ],
     promptExampleTitle: 'Example: Expense Receipt Extraction',
     promptExampleCopy: 'Copy',
+    setupWhitepaper: 'Set up your Cowork workspace (PDF, no email required)',
     promptWhitepaper: 'Compare 20 prompts before and after revision (PDF by email)',
     promptExampleCode: `Analyze all receipt images in ~/Cowork-Workspace/input/receipts/
 
@@ -551,6 +552,7 @@ Create an Excel file at ~/Cowork-Workspace/output/expenses.xlsx with:
     ],
     promptExampleTitle: 'Exemple : Extraction Tickets de Caisse',
     promptExampleCopy: 'Copier',
+    setupWhitepaper: 'Configurer son espace de travail Cowork (PDF sans inscription)',
     promptWhitepaper: 'Comparer 20 prompts avant et après réécriture (PDF par e-mail)',
     promptExampleCode: `Analyse toutes les images de tickets dans ~/Cowork-Workspace/input/tickets/
 

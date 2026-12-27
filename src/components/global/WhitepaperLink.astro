@@ -1,0 +1,27 @@
+---
+import { t, type Lang } from '../../data/i18n'
+
+interface Props { lang: Lang; topic: 'prompts' | 'setup' }
+const { lang, topic } = Astro.props
+const s = t(lang)
+const prompts = topic === 'prompts'
+---
+
+<a class="whitepaper-link" href={s.navWhitepapersUrl + (prompts ? '#wp-01' : '#wp-00')}>
+  {prompts ? s.promptWhitepaper : s.setupWhitepaper}
+</a>
+
+<style>
+  .whitepaper-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .whitepaper-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import WhitepaperLink from '../../components/global/WhitepaperLink.astro'
 import ChapterLabel from '../../components/global/ChapterLabel.astro'
 import Layout from '../../layouts/Layout.astro'
 import { t } from '../../data/i18n'
@@ -49,6 +50,7 @@ const promptsJsonLd = [
       <h1>{s.promptsTitle}</h1>
       <p class="hero-subtitle">{s.promptsSubtitle}</p>
       <p class="hero-note">{s.promptsHeroNote}</p>
+      <WhitepaperLink lang={lang} topic="prompts" />
     </div>
   </div>
 

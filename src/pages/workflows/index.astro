@@ -1,4 +1,5 @@
 ---
+import WhitepaperLink from '../../components/global/WhitepaperLink.astro'
 import Layout from '../../layouts/Layout.astro'
 import { t } from '../../data/i18n'
 import { getWorkflows } from '../../data/workflows'
@@ -56,6 +57,7 @@ const workflowsJsonLd = [
       <h1>{s.workflowsTitle}</h1>
       <p class="hero-subtitle">{s.workflowsSubtitle}</p>
       <p class="hero-note">{s.workflowsHeroNote}</p>
+      <WhitepaperLink lang={lang} topic="prompts" />
     </div>
   </div>
 
