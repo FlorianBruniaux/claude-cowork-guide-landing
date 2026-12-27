@@ -1,0 +1,27 @@
+src/data/i18n.ts
+  s_d58e438f223e0b::t_e0cddb3e934190 209,554
+tests/built/b-prompt-whitepaper.test.mjs
+  s_d58e438f223e0b::t_e0cddb3e934190 1-16
+src/components/landing/Prompts.astro
+  s_d58e438f223e0b::t_e0cddb3e934190 7-8,37-41,46-48
+src/pages/fr/whitepapers/index.astro
+  s_d58e438f223e0b::t_fb384aadafda03 411
+src/pages/whitepapers/index.astro
+  s_d58e438f223e0b::t_fb384aadafda03 408
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "41862b039cb023b02d5a88536083836d99ce8280",
+  "prompts": {},
+  "sessions": {
+    "s_d58e438f223e0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c1-8ffb-7fa3-9b62-8c73bdf9945f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
