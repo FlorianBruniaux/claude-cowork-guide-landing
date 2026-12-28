@@ -1,3 +1,4 @@
+import { blockPendingMeasurements } from '../src/scripts/audience-withdrawal.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lifetime, validChoice, placementFor, initAudienceMeasurement, trackAcceptedWhitepaper } from '../src/scripts/audience-measurement.mjs'
@@ -108,4 +109,33 @@ test('no tracking before opt-in or after revocation, exactly one event per eligi
     ['event', 'ebook_subscribe', { guide, format: 'pdf' }],
   ])
   assert.doesNotMatch(JSON.stringify(window.dataLayer), /private|secret/)
+  try {
+    set('accepted')
+    set('accepted')
+    assert.equal(tags.length, 1)
+    assert.equal(window.dataLayer.filter(args => args[1] === 'page_view').length, 2)
+    assert.equal(window['ga-disable-G-WH1C8CM79E'], false)
+  } finally {
+    saved = null
+    windowEvents.storage({ key: null })
+  }
+})
+
+test('withdrawal drops queued hits for this stream only and restores the original transport', async () => {
+  const calls = []
+  const fetch = async input => { calls.push(input); return new Response(null, { status: 204 }) }
+  const sendBeacon = url => { calls.push(url); return true }
+  const view = { location: new URL('https://example.test/'), fetch, navigator: { sendBeacon } }
+  const endpoint = 'https://region1.google-analytics.com/g/collect?tid=G-SITE'
+  const restore = blockPendingMeasurements(view, 'G-SITE')
+  assert.equal((await view.fetch(new Request(endpoint))).type, 'error')
+  assert.equal(view.navigator.sendBeacon(new URL(endpoint)), false)
+  assert.deepEqual(calls, [])
+  const other = [endpoint + '2', '/api/subscribe', 'https://notgoogle-analytics.com/g/collect?tid=G-SITE']
+  for (const url of other) await view.fetch(url)
+  assert.deepEqual(calls, other)
+  restore()
+  assert.equal(view.fetch, fetch)
+  assert.equal(view.navigator.sendBeacon, sendBeacon)
+  assert.equal((await view.fetch(endpoint)).status, 204)
 })

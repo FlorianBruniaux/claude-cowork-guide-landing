@@ -1,3 +1,5 @@
+import { blockPendingMeasurements } from './audience-withdrawal.mjs'
+
 // The site measurement choice is local. The 30-minute arrival choice never authorizes GA4.
 export const settingsKey = 'cowork:audience:v1'
 export const lifetime = 180 * 24 * 60 * 60 * 1000
@@ -54,6 +56,7 @@ export function initAudienceMeasurement() {
   const panel = root.querySelector('[data-audience-options]')
   const guides = new Set((root.dataset.guides ?? '').split(' ').filter(Boolean))
   let storageFailed = false
+  let restoreTransport
   let active = false
   let initialized = false
   let timer
@@ -85,6 +88,11 @@ export function initAudienceMeasurement() {
     const previous = active
     active = saved?.choice === 'accepted' && !document.prerendering
     window[disableKey] = !active
+    if (previous && !active) restoreTransport = blockPendingMeasurements(window, id)
+    if (active && !previous) {
+      restoreTransport?.()
+      restoreTransport = undefined
+    }
     if (!active) {
       if (previous) {
         for (const name of ['cw_ga', 'cw_ga_' + id.slice(2)]) {
@@ -112,8 +120,8 @@ export function initAudienceMeasurement() {
       script.referrerPolicy = 'no-referrer'
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
       document.head.append(script)
-      track('page_view', { page_location: canonical, page_referrer: '' })
     }
+    if (!previous) track('page_view', { page_location: canonical, page_referrer: '' })
   }
   function click(event) {
     if (!active || !event.isTrusted || event.defaultPrevented || event.altKey
