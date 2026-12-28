@@ -190,3 +190,26 @@ test('ignores a noindex 404.html that has no canonical, hreflang or sitemap entr
 
   assert.deepEqual((await auditBuiltSite(root)).findings, [])
 })
+
+test('only the instant French home redirect is exempt from canonical page checks', async t => {
+  const root = await fixture({
+    '/': page(),
+    '/fr/': page({ lang: 'fr', canonical: `${site}/fr/`, alternate: `${site}/` }),
+  }, [`${site}/`, `${site}/fr/`])
+  t.after(() => rm(root, { recursive: true, force: true }))
+
+  const alias = join(root, 'index.fr.html')
+  const redirect = `<meta http-equiv="refresh" content="0;url=/fr/"><link rel="canonical" href="${site}/fr/"><a href="/fr/">Guide</a>`
+  await writeFile(alias, redirect)
+  const report = await auditBuiltSite(root)
+  assert.deepEqual(report.findings, [])
+  assert.equal(report.pages, 2)
+
+  for (const bad of [redirect.replace('0;url', '5;url'), redirect.replace('url=/fr/', 'url=/'), redirect.replace(`${site}/fr/`, site)]) {
+    await writeFile(alias, bad)
+    assert.ok((await auditBuiltSite(root)).findings.some(f => f.code === 'LEGACY_REDIRECT'))
+  }
+  await writeFile(alias, redirect)
+  await writeFile(join(root, 'other.html'), redirect)
+  assert.ok((await auditBuiltSite(root)).findings.some(f => f.route === '/other.html'))
+})

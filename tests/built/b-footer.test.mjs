@@ -13,9 +13,9 @@ function htmlFiles(dir) {
   })
 }
 
-test('every built page shows the non-affiliation notice and the guide version in its language', () => {
+test('every content and error page shows the non-affiliation notice and the guide version in its language', () => {
   const failures = []
-  const files = htmlFiles(dist)
+  const files = htmlFiles(dist).filter(file => relative(dist, file) !== 'index.fr.html')
   assert.ok(files.length >= 112, `expected at least 112 pages, found ${files.length}`)
   for (const file of files) {
     const html = readFileSync(file, 'utf8')

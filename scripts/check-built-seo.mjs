@@ -84,8 +84,23 @@ export async function auditBuiltSite(distDir = resolve('dist')) {
   if (!existsSync(distDir)) return { pages: 0, findings: [{ code: 'DIST_MISSING', route: '/', message: `${distDir} does not exist` }] }
 
   // 404.html is a noindex error page: no canonical, hreflang or sitemap entry is expected.
-  const htmlFiles = filesBelow(distDir, '.html').filter(file => routeFor(distDir, file) !== '/404.html')
+  const htmlFiles = filesBelow(distDir, '.html').filter(file => {
+    const route = routeFor(distDir, file)
+    return route !== '/404.html' && route !== '/index.fr.html'
+  })
   const routes = new Set(htmlFiles.map(file => routeFor(distDir, file)))
+  // GitHub Pages serves the old French bookmark as a static redirect.
+  // Check it separately so it can never count as a second canonical page.
+  const legacy = resolve(distDir, 'index.fr.html')
+  if (existsSync(legacy)) {
+    const html = readFileSync(legacy, 'utf8')
+    const refresh = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => attrs(m[0])).filter(m => m['http-equiv']?.toLowerCase() === 'refresh')
+    const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => attrs(m[0])).filter(m => m.rel?.toLowerCase() === 'canonical')
+    if (!routes.has('/fr/') || refresh.length !== 1 || refresh[0].content !== '0;url=/fr/' ||
+        canonical.length !== 1 || canonical[0].href !== `${ORIGIN}/fr/`) {
+      add('LEGACY_REDIRECT', '/index.fr.html', 'Expected an immediate redirect and canonical to the existing /fr/ page')
+    }
+  }
   const htmlByRoute = new Map(htmlFiles.map(file => [routeFor(distDir, file), readFileSync(file, 'utf8')]))
   const idsByRoute = new Map([...htmlByRoute].map(([route, html]) => [
     route,

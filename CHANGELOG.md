@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Restore old French homepage links to `/index.fr.html` with an immediate HTML redirect to `/fr/` on GitHub Pages. JavaScript preserves query strings and fragments when available.
+
 ### Changed
 
 - Use Harness engineering expert as the compact author expertise label (localized in French on Cowork).
