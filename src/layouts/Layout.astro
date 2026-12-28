@@ -79,6 +79,7 @@ const speakableSelectors = [
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === '/' && <meta name="yandex-verification" content="1265200b1d37f997" />}
     <ArrivalTracking />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {!noIndex && <link rel="canonical" href={canonicalURL} />}

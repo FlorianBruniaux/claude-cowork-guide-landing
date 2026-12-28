@@ -36,3 +36,6 @@ src/data/guide-content-entries.ts
 
 # Local SEO audit evidence (may contain raw exports and screenshots)
 .audit/
+
+# Local IndexNow previews
+.indexnow*/
