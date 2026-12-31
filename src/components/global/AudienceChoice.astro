@@ -12,17 +12,12 @@ const guides = Astro.url.pathname === s.navWhitepapersUrl
 
 <div data-cowork-audience data-guides={guides} hidden>
   <button type="button" data-audience-settings aria-controls="cw-audience-panel" aria-expanded="false">{s.audienceSettings}</button>
-  <aside id="cw-audience-panel" data-audience-options aria-label={s.audienceSettings} hidden>
-    <p>{s.audienceDescription}</p>
+  <aside id="cw-audience-panel" data-audience-options aria-label={lang === 'fr' ? 'Confidentialité' : 'Privacy choices'} hidden>
+    <p data-source-note={s.audienceSource}>{s.audienceDescription}</p>
     <button type="button" data-audience-choice="declined">{s.audienceDecline}</button>
     <button type="button" data-audience-choice="accepted">{s.audienceAccept}</button>
   </aside>
 </div>
-
-<script>
-  import { initAudienceMeasurement } from '../../scripts/audience-measurement.mjs'
-  initAudienceMeasurement()
-</script>
 
 <style>
   [hidden] { display: none; }
@@ -33,7 +28,7 @@ const guides = Astro.url.pathname === s.navWhitepapersUrl
     max-width: 32rem;
     max-height: calc(100dvh - 2rem);
     overflow: auto;
-    z-index: 45;
+    z-index: 95;
     padding: 1rem;
     font: 0.875rem/1.45 var(--font-body, system-ui);
     color: var(--text-primary);
@@ -41,8 +36,9 @@ const guides = Astro.url.pathname === s.navWhitepapersUrl
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
   }
-  /* Let the independent, time-limited arrival prompt finish first. */
-  :global(body:has(.arrival-choice.arrival-prompt)) [data-audience-options] { position: static; }
+  @media (max-width: 56rem) {
+    [data-audience-options] { bottom: 5.5rem; max-height: calc(100dvh - 6.5rem); }
+  }
   p { margin: 0 0 .75rem; }
   button {
     font: inherit;

@@ -60,6 +60,7 @@ test('no tracking before opt-in or after revocation, exactly one event per eligi
   const mocks = {
     location: { origin: host, pathname: path, search: '?email=private', hash: '#secret' },
     document: {
+      referrer: 'https://www.bing.com/search?q=private#secret',
       querySelector: selector => selector === '[data-cowork-audience]' ? root : { href: host + path },
       addEventListener: (name, handler) => { documentEvents[name] = handler },
       createElement: () => ({}), head: { append: el => tags.push(el) },
@@ -102,9 +103,10 @@ test('no tracking before opt-in or after revocation, exactly one event per eligi
   saved = null
   windowEvents.storage({ key: null })
   assert.equal(window['ga-disable-G-WH1C8CM79E'], true)
+  assert.equal(window.dataLayer.find(args => args[0] === 'config')[2].page_referrer, 'https://www.bing.com/')
   const events = window.dataLayer.map(args => [...args]).filter(args => args[0] === 'event')
   assert.deepEqual(events, [
-    ['event', 'page_view', { page_location: host + path, page_referrer: '' }],
+    ['event', 'page_view', { page_location: host + path, page_referrer: 'https://www.bing.com/' }],
     ['event', 'resource_link_click', { placement: 'cw_to_cc' }],
     ['event', 'ebook_subscribe', { guide, format: 'pdf' }],
   ])

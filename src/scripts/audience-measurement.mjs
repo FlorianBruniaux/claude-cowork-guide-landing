@@ -1,3 +1,4 @@
+import { analyticsReferrer } from './analytics-referrer.mjs'
 import { blockPendingMeasurements } from './audience-withdrawal.mjs'
 
 // The site measurement choice is local. The 30-minute arrival choice never authorizes GA4.
@@ -55,6 +56,8 @@ export function initAudienceMeasurement() {
   const settings = root.querySelector('[data-audience-settings]')
   const panel = root.querySelector('[data-audience-options]')
   const guides = new Set((root.dataset.guides ?? '').split(' ').filter(Boolean))
+  const description = root.querySelector('[data-source-note]')
+  if (description?.dataset?.sourceNote) description.append(' ' + description.dataset.sourceNote)
   let storageFailed = false
   let restoreTransport
   let active = false
@@ -101,6 +104,7 @@ export function initAudienceMeasurement() {
       }
       return
     }
+    const referrer = analyticsReferrer(document.referrer, host)
     if (!initialized) {
       initialized = true
       window.dataLayer = window.dataLayer || []
@@ -110,7 +114,7 @@ export function initAudienceMeasurement() {
       gtag('consent', 'update', { analytics_storage: 'granted' })
       gtag('js', new Date())
       gtag('config', id, {
-        send_page_view: false, page_location: canonical, page_referrer: '',
+        send_page_view: false, page_location: canonical, page_referrer: referrer,
         allow_google_signals: false, allow_ad_personalization_signals: false,
         cookie_domain: 'none', cookie_prefix: 'cw', cookie_update: false,
         cookie_expires: Math.floor((saved.at + lifetime - Date.now()) / 1000),
@@ -121,7 +125,7 @@ export function initAudienceMeasurement() {
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
       document.head.append(script)
     }
-    if (!previous) track('page_view', { page_location: canonical, page_referrer: '' })
+    if (!previous) track('page_view', { page_location: canonical, page_referrer: referrer })
   }
   function click(event) {
     if (!active || !event.isTrusted || event.defaultPrevented || event.altKey
